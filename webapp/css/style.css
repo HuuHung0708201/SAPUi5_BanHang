@@ -1,0 +1,204 @@
+/* Enter your custom styles here */
+
+.headerBorderBottom {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.sapTntToolHeader.sapMTB {
+    border-radius: initial !important;
+}
+
+.gradient-bg {
+  background: linear-gradient(to right, #015daa 0%, #017097 50%, #00b056 100%);
+}
+
+.padding24 {
+    padding: 24px !important;
+}
+
+.whiteText {
+  color: #fff;
+}
+
+.fontSize20 {
+  font-size: 20px;
+}
+
+.marginBottom18 {
+  margin-bottom: 18px;
+  display: block;
+}
+
+.custombackgroudWhite {
+  background-color: #fff !important;
+}
+
+/* Kích thước body ở trang danh sách 52px là chiều cao của header bí cách quá nên làm vậy vì hiện tại header đang tách thành view riêng mà set Splitter 100% thì sẽ mất header */
+/* .custumSplitter>.sapMFlexItemAlignAuto.sapMFlexBoxBGTransparent.sapMFlexItem {
+  min-height: calc(100% - 52px) !important;
+} */
+
+.sapUiLoSplitterH.sapUiLoSplitter>.sapUiLoSplitterContent {
+  height: auto !important;
+}
+
+.scrollablePane {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.scrollablePane > *:last-child {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100vh !important;
+    overflow: auto;   /* scroll xuất hiện khi nội dung vượt pane */
+}
+
+
+/* Enter your custom styles here */
+.customGridList .gridItem {
+  cursor: pointer;
+  min-height: 170px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+  padding: 10px;
+}
+
+.size24 {
+  font-size: 32px;
+  line-height: 32px;
+  color: #5a7da0 !important;
+}
+
+/* Test */
+/* Font Name */
+.customTitle {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2rem;
+  /* đảm bảo wrap Name đẹp */
+  text-overflow: ellipsis;
+  color: #1d2d3e !important;
+}
+
+/* Khoảng cách đều từ viền */
+.customGridList .sapUiSmallMargin,
+.customGridList .sapUiSmallMarginBegin {
+  margin: 0.25rem;
+}
+
+.LabelText {
+  font-size: 14px;
+  color: #6b6b82 !important;
+}
+
+.LabelHBoxNumber {
+  font-size: 34px;
+  color: #000;
+  margin-left: 6px;
+  margin-top: 4px;
+}
+
+.headerBorderBottom {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.customTextActive {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+  display: block;
+}
+
+.noToggleIcon .sapMTreeItemBase {
+  font-size: 14px !important;
+}
+
+/* Ẩn tất cả icon expand/collapse trong toàn bộ Tree */
+.noToggleIcon [id*="expander"] {
+  display: none !important;
+}
+
+.treeLevel-1 {
+  padding-left: 42px !important;
+}
+
+.treeLevel-0 {
+  padding-left: 28px !important;
+}
+
+.sapMSplitContainerMaster {
+  width: 27rem;
+  margin-right: 8px;
+}
+
+/* Khi click vào */
+.treeItemSelected {
+  background-color: #e0f3ff !important;
+  border-bottom: 1px solid #0070f2 !important;
+  transition: background-color 0.2s ease;
+}
+
+div#__xmlview1--SplitAppDemo-Detail {
+  border-left: 1px solid #ccc;
+}
+
+div#__title2 {
+  padding-left: 12px;
+}
+
+/* ✅ Giữ dạng bảng, không wrap khi quá số cột */
+.noResponsiveWrap .sapMListTbl {
+  table-layout: fixed;
+  width: max-content; /* bảng to hơn viewport nếu có nhiều cột */
+  white-space: nowrap;
+}
+
+/* ✅ Cho phép scroll ngang */
+.noResponsiveWrap .sapMList {
+  overflow-x: auto !important;
+  overflow-y: hidden;
+}
+
+/* (tuỳ chọn) ẩn thanh cuộn dọc nếu không cần */
+.noResponsiveWrap .sapMListTbl {
+  overflow-y: hidden;
+}
+
+/* Giảm khoảng cách giữa headerTitle và headerContent */
+#ObjectPageLayout .sapUxAPObjectPageHeaderContent {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Ẩn menu đầu tiên đi */
+
+span#__xmlview1--ObjectPageLayout-anchBar-__xmlview1--dummySection-anchor-inner{
+  display: none;
+}
+
+div#__xmlview1--dummySection-innerGrid {
+    display: none;
+}
+
+/* Chỉnh padding của title menu */
+.sapUiSizeCompact .sapUxAPObjectPageSectionHeader:nth-of-type(n+2), .sapUxAPObjectPageSectionHeader {
+    height: 3.75rem !important;
+    line-height: 5.25rem !important;
+}
+
+/* Border */
+div#__xmlview1--totrinhtieudeObjectPageSubSection > .ui-helper-clearfix.sapUxAPBlockContainer {
+    border: 1px solid;
+}
+
+.boldLabel {
+    font-weight: bold;
+}
+
+/* Ẩn title con */
+.displaynone > .sapUxAPObjectPageSubSectionHeader {
+    display: none;
+}

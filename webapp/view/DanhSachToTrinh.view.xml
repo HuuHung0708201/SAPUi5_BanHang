@@ -1,0 +1,245 @@
+<mvc:View
+    controllerName="base.controller.DanhSachToTrinh"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:table="sap.ui.table"
+>
+    <VBox
+        height="100%"
+        width="100%"
+        class="custumSplitter"
+    >
+        <f:DynamicPage
+            id="dynamicPage"
+            showFooter="true"
+            class="scrollablePane"
+        >
+            <f:header>
+                <f:DynamicPageHeader>
+                    <f:content>
+                        <fb:FilterBar
+                            id="filterBar"
+                            persistencyKey="EmployeeTable"
+                            useToolbar="false"
+                            search="onSearch"
+                            filterChange="onFilterChange"
+                            afterVariantLoad="onAfterVariantLoad"
+                        >
+                            <fb:filterGroupItems>
+                                <fb:FilterGroupItem
+                                    name="StartDate"
+                                    label="Từ ngày"
+                                    groupName="Group1"
+                                    visibleInFilterBar="true"
+                                >
+                                    <fb:control>
+                                        <DatePicker
+                                            name="StartDate"
+                                            displayFormat="dd.MM.yyyy"
+                                            valueFormat="yyyyMMdd"
+                                        />
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                                <fb:FilterGroupItem
+                                    name="EndDate"
+                                    label="Đến ngày"
+                                    groupName="Group1"
+                                    visibleInFilterBar="true"
+                                >
+                                    <fb:control>
+                                        <DatePicker
+                                            name="StartDate"
+                                            displayFormat="dd.MM.yyyy"
+                                            valueFormat="yyyyMMdd"
+                                        />
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                                <fb:FilterGroupItem
+                                    name="Status"
+                                    label="Trạng thái"
+                                    groupName="Group1"
+                                    visibleInFilterBar="true"
+                                >
+                                    <fb:control>
+                                        <ComboBox
+                                            name="Status"
+                                            selectionChange="onSelectionChange"
+                                            required="true"
+                                            placeholder="Chọn trạng thái"
+                                        >
+                                            <items>
+                                                <core:Item
+                                                    key="01"
+                                                    text="Mới"
+                                                />
+                                                <core:Item
+                                                    key="02"
+                                                    text="Đã duyệt"
+                                                />
+                                                <core:Item
+                                                    key="03"
+                                                    text="Đã từ chối"
+                                                />
+                                            </items>
+                                        </ComboBox>
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                                <fb:FilterGroupItem
+                                    name="LoaiToTrinh"
+                                    label="Loại tờ trình"
+                                    groupName="Group1"
+                                    visibleInFilterBar="true"
+                                >
+                                    <fb:control>
+                                        <ComboBox
+                                            name="LoaiToTrinh"
+                                            selectionChange="onSelectionChange"
+                                            required="true"
+                                            placeholder="Chọn loại tờ trình"
+                                        >
+                                            <items>
+                                                <core:Item
+                                                    key="01"
+                                                    text="Mới"
+                                                />
+                                                <core:Item
+                                                    key="02"
+                                                    text="Đã duyệt"
+                                                />
+                                                <core:Item
+                                                    key="03"
+                                                    text="Đã từ chối"
+                                                />
+                                            </items>
+                                        </ComboBox>
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                                <fb:FilterGroupItem
+                                    name="MaToTrinh"
+                                    label="Mã tờ trình"
+                                    groupName="Group1"
+                                    visibleInFilterBar="true"
+                                >
+                                    <fb:control>
+                                        <Input
+                                            name="MaToTrinh"
+                                            placeholder="Nhập mã tờ trình"
+                                            value=""
+                                        />
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                            </fb:filterGroupItems>
+                        </fb:FilterBar>
+                    </f:content>
+                </f:DynamicPageHeader>
+            </f:header>
+            <f:content>
+                <table:Table
+                    id="persoTable"
+                    selectionMode="MultiToggle"
+                    rows="{dulieu>/DanhSachToTrinh}"
+                    sort="sortDeliveryDate"
+                    ariaLabelledBy="title"
+                >
+                    <table:extension>
+                        <OverflowToolbar>
+                            <Title
+                                id="title"
+                                text="Danh sách tờ trình"
+                            />
+                            <ToolbarSpacer />
+                            <Button
+                                icon="sap-icon://collapse-group"
+                                tooltip="Sắp xếp tăng dần"
+                                press="sortTang"
+                            />
+                            <ToolbarSeparator />
+                            <Button
+                                icon="sap-icon://expand-group"
+                                tooltip="Sắp xếp giảm dần"
+                                press="sortGiam"
+                            />
+                            <ToolbarSeparator />
+                            <Button
+                                text="Tạo tờ trình"
+                                tooltip="Tạo tờ trình"
+                                type="Emphasized"
+                                icon="sap-icon://add"
+                                press="onOpenCreateRequest"
+                            />
+                        </OverflowToolbar>
+                    </table:extension>
+                    <table:noData>
+                        <IllustratedMessage
+                            illustrationType="sapIllus-NoSearchResults"
+                            enableVerticalResponsiveness="true"
+                        />
+                    </table:noData>
+                    <table:columns>
+                        <table:Column
+                            id="MaToTrinh"
+                            sortProperty="MaToTrinh"
+                            filterProperty="MaToTrinh"
+                            hAlign="Center"
+                        >
+                            <table:label>
+                                <Label text="Mã tờ trình" />
+                            </table:label>
+                            <table:template>
+                                <ObjectIdentifier
+                                    title="{
+                                        path: 'dulieu>MaToTrinh'
+                                    }"
+                                    titleActive="true"
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center">
+                            <table:label>
+                                <Label text="Loại tờ trình" />
+                            </table:label>
+                            <table:template>
+                                <Text text="{dulieu>LoaiToTrinh}" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center">
+                            <table:label>
+                                <Label text="Ngày khởi tạo" />
+                            </table:label>
+                            <table:template>
+                                <Text
+                                    text="{
+                                        path: 'dulieu>NgayKhoiTao',
+                                        formatter: '.formatter.formatDate'
+                                    }"
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center">
+                            <table:label>
+                                <Label text="Trạng thái" />
+                            </table:label>
+                            <table:template>
+                                <HBox
+                                    justifyContent="Center"
+                                    alignItems="Center"
+                                >
+                                    <ObjectStatus
+                                        text="{path: 'dulieu>TrangThai', formatter: '.formatStatusText'}"
+                                        state="{path: 'dulieu>TrangThai', formatter: '.formatStatusState'}"
+                                        icon="{path: 'dulieu>TrangThai', formatter: '.formatStatusIcon'}"
+                                        inverted="true"
+                                    />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:Table>
+            </f:content>
+        </f:DynamicPage>
+    </VBox>
+</mvc:View>

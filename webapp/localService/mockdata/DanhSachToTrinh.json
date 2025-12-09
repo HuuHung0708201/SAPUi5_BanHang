@@ -1,0 +1,34 @@
+{
+    "DanhSachToTrinh": [
+        {
+            "MaToTrinh": "MATT25.03.03.001",
+            "LoaiToTrinh": "Có ngân sách",
+            "NgayKhoiTao": "2025-10-27",
+            "TrangThai": "01"
+        },
+        {
+            "MaToTrinh": "MATT25.03.03.002",
+            "LoaiToTrinh": "Không có ngân sách",
+            "NgayKhoiTao": "2025-10-27",
+            "TrangThai": "01"
+        },
+        {
+            "MaToTrinh": "MATT25.03.03.003",
+            "LoaiToTrinh": "Có ngân sách",
+            "NgayKhoiTao": "2025-10-27",
+            "TrangThai": "01"
+        },
+        {
+            "MaToTrinh": "MATT25.03.03.004",
+            "LoaiToTrinh": "Hợp đồng nguyên tắc",
+            "NgayKhoiTao": "2025-10-27",
+            "TrangThai": "01"
+        },
+        {
+            "MaToTrinh": "MATT25.03.03.005",
+            "LoaiToTrinh": "Hợp đồng nguyên tắc",
+            "NgayKhoiTao": "2025-10-27",
+            "TrangThai": "01"
+        }
+    ]
+}
